@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudOps Academy - Online AWS DevOps Training</title>
+<meta name="description" content="Live online AWS DevOps training: AWS, Docker, Kubernetes, Terraform, Jenkins, ArgoCD, Prometheus and Grafana. Weekday and weekend batches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B1220;
+    --panel: #111B2E;
+    --line-dark: #25324A;
+    --muted: #4B5563;
+    --muted-dark: #CBD5E1;
+    --bg: #F7F8FA;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --accent: #F59E0B; /* change this one value to restyle buttons and highlights */
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  a { text-decoration: none; color: inherit; }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.02em; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .dark { background: var(--ink); color: #fff; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; font-weight: 600; font-size: 16px; }
+  .btn-accent { background: var(--accent); color: var(--ink); }
+  .btn-ghost { border: 1px solid #475569; color: #fff; font-weight: 500; }
+  .btn-dark { background: var(--ink); color: #fff; }
+
+  /* Nav */
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+  .nav-links a:not(.btn) { color: var(--muted-dark); font-size: 15px; font-weight: 500; }
+  .nav-links a:not(.btn):hover { color: #fff; }
+  .nav-links .btn { min-height: 44px; font-size: 15px; padding: 0 20px; }
+
+  /* Hero */
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 56px 0 88px; }
+  .hero-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .pill { align-self: flex-start; padding: 6px 14px; border-radius: 999px; border: 1px solid #334155; color: var(--muted-dark); font-size: 14px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; }
+  .hero p { margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted-dark); max-width: 540px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-card { flex: 1 1 400px; min-width: 0; }
+  .terminal { background: var(--panel); border: 1px solid var(--line-dark); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+  .terminal .label { color: #A9B4C7; }
+  .stage { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 8px; background: var(--ink); border: 1px solid var(--line-dark); }
+  .stage .dot { width: 10px; height: 10px; border-radius: 50%; background: #34D399; flex: none; }
+  .stage b { font-weight: 600; }
+  .stage span.tool { margin-left: auto; text-align: right; color: #A9B4C7; }
+  .caption { margin-top: 12px; font-size: 13px; color: #A9B4C7; }
+
+  /* Sections */
+  section { padding: 80px 0 16px; }
+  .section-head { max-width: 680px; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; }
+  .section-head p { margin: 12px 0 0; font-size: 18px; color: var(--muted); }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+  .skill { flex: 1 1 260px; }
+  .skill h3 { font-size: 22px; margin-bottom: 10px; }
+  .skill p { margin: 0; color: var(--muted); }
+
+  .modules { display: flex; flex-wrap: wrap; gap: 16px; }
+  .module { flex: 1 1 520px; display: flex; gap: 20px; padding: 24px; }
+  .module .num { flex: none; width: 44px; height: 44px; border-radius: 10px; background: var(--ink); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; }
+  .module h3 { font-size: 20px; margin-bottom: 6px; }
+  .module p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  .how { margin-top: 80px; padding: 88px 0; }
+  .how h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 40px; }
+  .step { flex: 1 1 240px; padding: 24px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line-dark); }
+  .step h3 { font-size: 20px; margin-bottom: 10px; }
+  .step p { margin: 0; font-size: 15px; color: var(--muted-dark); }
+
+  .plan { flex: 1 1 320px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .plan h3 { font-size: 24px; }
+  .plan .blurb { margin: 0; color: var(--muted); font-size: 15px; }
+  .plan .price { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; }
+  .badge { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; }
+  .plan ul { list-style: none; padding: 0; margin: 0; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+
+  .instructor { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding: 40px; }
+  .avatar { flex: none; width: 120px; height: 120px; border-radius: 50%; background: var(--border); color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; padding: 8px; }
+  .instructor h2 { font-size: 28px; margin-bottom: 10px; }
+  .instructor p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+  .faq { max-width: 880px; margin: 0 auto; }
+  .faq h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 32px; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; padding: 16px 24px; font-weight: 600; font-size: 17px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: '\2212'; }
+  details p { margin: 0; padding: 0 24px 22px; color: var(--muted); line-height: 1.7; }
+
+  .enroll { margin-top: 80px; padding: 88px 0; }
+  .enroll .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .enroll-text { flex: 1 1 420px; }
+  .enroll h2 { font-size: clamp(32px, 5vw, 44px); line-height: 1.08; margin-bottom: 16px; }
+  .enroll p { margin: 0; font-size: 18px; color: var(--muted-dark); }
+  .enroll-actions { flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px; }
+  .enroll-actions .btn { min-height: 56px; font-size: 17px; }
+
+  footer { background: #060B16; color: #A9B4C7; font-size: 14px; }
+  footer .wrap { padding-top: 32px; padding-bottom: 28px; }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 24px; }
+  .foot-links a:hover { color: #fff; }
+  .disclaimer { margin-top: 16px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="dark">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="CloudOps Academy logo"><rect width="36" height="36" rx="8" fill="#F59E0B"/><path d="M11 23h14a4 4 0 0 0 .6-7.95A6 6 0 0 0 14 14.5 4.5 4.5 0 0 0 11 23z" fill="none" stroke="#0B1220" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        CloudOps Academy
+      </div>
+      <div class="nav-links">
+        <a href="#learn">What you learn</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#batches">Batches</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-accent" href="#enroll">Enroll now</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-text">
+        <div class="pill">Weekday batch: 3 months &middot; Weekend batch: 4 months</div>
+        <h1>Learn AWS DevOps by building real pipelines.</h1>
+        <p>From your first EC2 instance to CI/CD with Jenkins and ArgoCD, containers on Kubernetes and infrastructure as code with Terraform. Learn live online and practise every topic hands-on in your own AWS account.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="#enroll">Book a free demo class</a>
+          <a class="btn btn-ghost" href="#curriculum">View curriculum</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="terminal">
+          <div class="label">pipeline: main</div>
+          <div class="stage"><span class="dot"></span><b>Commit</b><span class="tool">GitHub</span></div>
+          <div class="stage"><span class="dot"></span><b>Build and test</b><span class="tool">Jenkins</span></div>
+          <div class="stage"><span class="dot"></span><b>Provision</b><span class="tool">Terraform</span></div>
+          <div class="stage"><span class="dot"></span><b>Deploy</b><span class="tool">ArgoCD on EKS</span></div>
+        </div>
+        <div class="caption">Sample pipeline you will build in the course.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- WHAT YOU LEARN -->
+  <section id="learn">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The DevOps toolkit companies hire for</h2>
+        <p>Every tool is taught hands-on, and together, so you learn how the pieces fit in a real delivery workflow.</p>
+      </div>
+      <div class="grid">
+        <div class="card skill"><h3>Core AWS services</h3><p>EC2, S3, IAM, VPC, RDS and DynamoDB.</p></div>
+        <div class="card skill"><h3>Networking and scaling</h3><p>Route 53, CloudFront, load balancing and Auto Scaling.</p></div>
+        <div class="card skill"><h3>Serverless</h3><p>AWS Lambda and API Gateway.</p></div>
+        <div class="card skill"><h3>Containers and orchestration</h3><p>Docker, ECR, ECS, Kubernetes and EKS.</p></div>
+        <div class="card skill"><h3>CI/CD</h3><p>Jenkins pipelines and ArgoCD for continuous delivery to Kubernetes.</p></div>
+        <div class="card skill"><h3>Infrastructure as code</h3><p>Terraform to provision and manage AWS resources as code.</p></div>
+        <div class="card skill"><h3>Logging and monitoring</h3><p>CloudWatch, Prometheus and Grafana.</p></div>
+        <div class="card skill"><h3>Scripting and version control</h3><p>Bash scripting, Git and GitHub.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section id="curriculum">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Curriculum, step by step</h2>
+        <p>Ten modules that take you from Git and AWS fundamentals to full CI/CD and monitoring.</p>
+      </div>
+      <div class="modules">
+        <div class="card module"><div class="num">1</div><div><h3>Git, GitHub and Bash scripting</h3><p>Version control workflows, branching and pull requests, plus Bash scripts for automation.</p></div></div>
+        <div class="card module"><div class="num">2</div><div><h3>AWS core: IAM, EC2, S3 and VPC</h3><p>Users, roles and policies, virtual servers, object storage and network design.</p></div></div>
+        <div class="card module"><div class="num">3</div><div><h3>Databases: RDS and DynamoDB</h3><p>Relational and NoSQL databases on AWS.</p></div></div>
+        <div class="card module"><div class="num">4</div><div><h3>Networking and scaling</h3><p>Route 53, CloudFront, load balancing and Auto Scaling.</p></div></div>
+        <div class="card module"><div class="num">5</div><div><h3>Serverless</h3><p>AWS Lambda functions exposed through API Gateway.</p></div></div>
+        <div class="card module"><div class="num">6</div><div><h3>Docker, ECR and ECS</h3><p>Containerising applications, storing images in ECR and running them on ECS.</p></div></div>
+        <div class="card module"><div class="num">7</div><div><h3>Kubernetes and EKS</h3><p>Container orchestration with Kubernetes, running clusters on Amazon EKS.</p></div></div>
+        <div class="card module"><div class="num">8</div><div><h3>Infrastructure as code with Terraform</h3><p>Provision and manage AWS infrastructure with Terraform.</p></div></div>
+        <div class="card module"><div class="num">9</div><div><h3>CI/CD with Jenkins and ArgoCD</h3><p>Build and test pipelines in Jenkins and GitOps-style deployments with ArgoCD.</p></div></div>
+        <div class="card module"><div class="num">10</div><div><h3>Monitoring and logging</h3><p>CloudWatch, Prometheus and Grafana for metrics, logs and dashboards.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how dark">
+    <div class="wrap">
+      <h2>How learning works here</h2>
+      <div class="grid">
+        <div class="step"><h3>Live classes</h3><p>Taught live online, so you can ask questions as you go.</p></div>
+        <div class="step"><h3>Hands-on labs</h3><p>Every concept is followed by practice in your own AWS account.</p></div>
+        <div class="step"><h3>Tools used in industry</h3><p>Docker, Kubernetes, Terraform, Jenkins, ArgoCD, Prometheus and Grafana.</p></div>
+        <div class="step"><h3>Weekday or weekend</h3><p>Pick the pace that fits your schedule: 3 months on weekdays or 4 months on weekends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BATCHES -->
+  <section id="batches" style="padding-top: 96px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Choose your batch</h2>
+        <p>Same course and same fee. Pick the pace that fits your schedule.</p>
+      </div>
+      <div class="grid">
+        <div class="card plan">
+          <h3>Weekday batch</h3>
+          <p class="blurb">The faster route, with classes on weekdays.</p>
+          <div class="price">&#8377;24,999</div>
+          <div class="badge">3 months</div>
+          <ul><li>[Mon to Fri, TIME IST]</li><li>Starts [START DATE]</li></ul>
+          <a class="btn btn-dark" href="#enroll">Enquire about this batch</a>
+        </div>
+        <div class="card plan">
+          <h3>Weekend batch</h3>
+          <p class="blurb">Ideal for students and working professionals.</p>
+          <div class="price">&#8377;24,999</div>
+          <div class="badge">4 months</div>
+          <ul><li>[Sat and Sun, TIME IST]</li><li>Starts [START DATE]</li></ul>
+          <a class="btn btn-dark" href="#enroll">Enquire about this batch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTOR -->
+  <section>
+    <div class="wrap">
+      <div class="card instructor">
+        <div class="avatar">[YOUR PHOTO]</div>
+        <div style="flex: 1 1 360px">
+          <h2>Meet your instructor: [YOUR NAME]</h2>
+          <p>[YEARS] years working with AWS and DevOps at [YOUR COMPANIES]. [YOUR CERTIFICATIONS]. Add two or three lines about your teaching style and the kind of students you help.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>Do I need prior experience?</summary>
+        <p>No DevOps experience is needed. Basic computer skills and curiosity are enough, and Module 1 covers the Git and Bash fundamentals you will use throughout the course.</p>
+      </details>
+      <details>
+        <summary>Are the classes live or recorded?</summary>
+        <p>Classes are taught live online so you can ask questions as you go. [Add your recording policy here, for example: recordings are shared after every session.]</p>
+      </details>
+      <details>
+        <summary>Will I need my own AWS account?</summary>
+        <p>Yes. You will practise in your own AWS account using the Free Tier where possible. We show you how to set budgets and alerts so costs stay under control.</p>
+      </details>
+      <details>
+        <summary>How long is the course and what is the fee?</summary>
+        <p>The weekday batch runs for 3 months and the weekend batch for 4 months. The course fee is &#8377;24,999 for both batches.</p>
+      </details>
+      <details>
+        <summary>What if I miss a class?</summary>
+        <p>[Add your policy here, for example: you can join the next batch session or watch the recording and ask doubts in the next class.]</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ENROLL -->
+  <section id="enroll" class="enroll dark" style="padding-top: 88px">
+    <div class="wrap">
+      <div class="enroll-text">
+        <h2>Start with a free demo class</h2>
+        <p>Meet the instructor, see a live lab and ask anything before you enrol.</p>
+      </div>
+      <div class="enroll-actions">
+        <!-- Replace with your number in international format, e.g. https://wa.me/919876543210 -->
+        <a class="btn btn-accent" href="https://wa.me/91XXXXXXXXXX">WhatsApp: [+91 XXXXX XXXXX]</a>
+        <a class="btn btn-ghost" href="mailto:you@example.com">Email: [you@example.com]</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>&copy; 2026 CloudOps Academy. All rights reserved.</div>
+      <div class="foot-links">
+        <a href="#learn">What you learn</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#batches">Batches</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="disclaimer">Not affiliated with or endorsed by Amazon Web Services. AWS is a trademark of Amazon.com, Inc.</div>
+  </div>
+</footer>
+
+</body>
+</html>
